@@ -1,26 +1,27 @@
-# MAYZ Reality Check 1.0.1 · C09
+# MAYZ Reality Check v1.1.0 · C10 test raporu
 
-## PASS · Chrome ve WebKit
+## PASS · Node.js
 
-Her iki motorda 1280×720, 1366×768, 1440×900 ve 1920×1080 çözünürlüklerinde dış ağ kapalıyken akış tekrarlandı. Sayfa taşması, inceleme penceresinin iç taşması, görsel boyutu ve kare oranı, 20 karakterli podyum adı ve tam ekran için test başarısızlık koşulları eklendi. Tam ekran her motorda 1920×1080 koşusunun sonunda doğrulandı. Uzun görevli paneli kendi içinde kayar.
+- 50 benzersiz kimlik, 100 WebP dosyası, kaynak ve açıklama alanları. Orijinal 20 çift ve iki marka SVG’si önceki Git sürümüyle karşılaştırıldı.
+- 10.000 turda yedi benzersiz soru, her turda 2/3/2 zorluk ve 2/1/1/2/1 kategori dağılımı, her soru için iki konumun da gözlenmesi. Eksik sanat veya kolay soru grubunda reddetme. Başlangıç 90 saniye, tümü doğru 700 puan, ikinci yanıt ve çift bitiş koruması, unvan eşlemesi.
+- Kampüs kodları, kapalı yarışma, aynı oyun kimliğinin reddi, tek hediyenin rezervasyonu ve stok yokken ikinci rezervasyonun engellenmesi, çift teslim engeli. Kampüs ayrımı, süre ve bitiş eşitliği, açılmış yarışmayı kesinleştirme engeli, kesin sıra ve serbest oyun yalıtımı.
+- Örnek v1 verisiyle geçiş, eski ve yeni kayıt ayrımı, JSON dönüşümü, çakışan yedek, aynı kod, negatif süre, yetersiz stok, geriye alınmış sayaç ve bozuk kesin sıra reddi. CSV formül önlemi ve ödül listesinde takma ad bulunmaması.
 
-Boş tablo, 1–3 kişilik podyum, dolu ilk 10, süre aşımı, iki cevap durumu, sonuç ve inceleme dahil ekran görüntüleri örneklenerek incelendi. Chrome 1280×720 ve WebKit 1440×900 temel görsel kontrollerde kullanıldı. Test profilleri geçicidir. Mevcut kullanıcı kayıtları açılmadı. Node.js oyun motoru kontrolleri de geçti.
+## PASS · Playwright
 
-Aşağıdaki bölüm önceki sürümün test geçmişidir. Safari uygulaması ve fiziksel stant testi bu sürümde de kapsam dışıdır.
+| Boyut | Google Chrome | WebKit |
+|---|---|---|
+| 1280×720 | PASS | PASS |
+| 1366×768 | PASS | PASS |
+| 1440×900 | PASS | PASS |
+| 1920×1080 | PASS | PASS |
 
-# MAYZ Reality Check 1.0.0 · 14 Aralık 2026
+- İki motorda her boyutta tek kullanımlık izin, ödüllü tam puan, serbest yanlış yanıt ve süre aşımı, resim etiketleri, sekiz saniyelik otomatik ve Enter/düğme ile manuel geçiş, bilgi kartı süresinin düşülmemesi, son soru, yedi cevap incelemesi, kod, bekleyen hediye ve tek skor güncellemesi. Tekrarlı klavye ve ikinci tıklama denetlendi.
+- Her motorda 100 oyun görseli ve iki SVG çözüldü. Eşlerin boyutları karşılaştırıldı. Dış istekler engellendi ve dış istek sayısının sıfır olduğu doğrulandı. Sayfa taşması, inceleme iç taşması, uzun podyum isimleri ve oyun alanı ölçüleri assertion ile denetlendi. Tam ekran her motorun son boyutunda 1920×1080 ile doğrulandı.
+- Her motorda teslim, kapanış, kesinleştirme, sonuca kilit, üç CSV türü, JSON indirme ve geri yükleme, geçersiz yedek, geçmiş kayıtların korunması, deneme alanı temizliği, HTML enjeksiyonu, sayfa yenileme, depolama hatası uyarısı ve ödül mesajının bastırılması test edildi.
+- İlk eşzamanlı koşuda Chrome yeniden yükleme sırasında ERR_SOCKET_NOT_CONNECTED verdi. WebKit geçti. Motorlar sırayla çalıştırıldığında tam test iki motorda da geçti. Son koşuda başarısız assertion yok.
+- Ekran görüntüleri örneklenerek incelendi. Özellikle WebKit 1280×720 ve Chrome 1440×900 üzerinde ana ekran, iki mod, sanat, eğitim kartı, sonuç, yarışmacı kodu, hediye, inceleme, sıralama ve yönetim incelendi. Kesinleşmiş liste ve teslimler 1920×1080 görüntülerinde kontrol edildi. Yeni 30 çiftin küçük önizlemeleri karşılaştırıldı. Uzun yönetim tabloları iletişim kutusu içinde kayar.
 
-## PASS
+## Fiziksel doğrulama kapsamı
 
-- Node.js 26.12.1, tests/game.mjs. 10.000 yeni oyun nesnesi, beş benzersiz soru, 1/2/2 dağılımı, iki AI konumu, çift cevap ve çift bitiş engeli, boş hesabı, eksik havuz engeli. Puan, süre, bitiş eşitliği sırası ve kampüs filtresi. CSV formül önlemi ve geçersiz süre reddi.
-- Playwright tests/browser.cjs, kurulu Google Chrome ve Playwright WebKit, başsız. 1280×720, 1366×768, 1440×900, 1920×1080. Her ikisinde dört tur ve bir süre aşımı. Dış ağ istekleri engelli, Python sunucusu açık. 40 WebP ve resmî SVG çözüldü.
-- Enter, A/B, tekrarlı keydown ve cevap sonrası ikinci tıklama, dört doğru bir yanlış ile 400 puan, açıklamalar hariç yaklaşık 1 saniye, sanal saatle 60 saniye sınırı, sonuç ve inceleme. Anonim kayıt, aynı formun iki kere gönderilmesi, yeniden başlatma, görevli paneli, kampüs seçimi, skor temizleme onayı, CSV ve JSON indirme, bozuk şema reddi, yedekten geri yükleme ve yeniden yüklemede kalıcılık. HTML içeren test adı düz metin olarak gösterildi. Fullscreen API her iki motorda etkinleşti.
-- Belge boyutlarında taşma raporlanmadı. Chrome 1280×720 ekran görüntülerinde giriş, yardım, oyun, yanlış yanıt, sonuç, inceleme, sıralama, dolu ilk 10 ve panelin üst bölümü görsel olarak incelendi. Uzun görevli paneli kendi içinde kayar. Test oyuncuları yalnızca geçici profilde oluşturuldu.
-
-## FAIL ve yeniden test
-
-İlk WebKit koşusunda yardım diyaloğu kapanır kapanmaz gönderilen Enter sonrasında sayaç bekleme testi zaman aşımına uğradı. Testte kapanış sonrası 150 ms bekleme ve gerçek zamanlı yoklama kullanıldığında geçti. Anında giriş için kök neden kesinleşmedi. Son koşuda başarısız test yok.
-
-## Kapsam dışı
-
-Gerçek Safari uygulaması, gün boyu fiziksel stant kullanımı, ekranın uykuya geçmesi, sesin duyulması, tarayıcı depolama kotasının dolması, istatistik silme ve işletim sistemine ayrılmış kısayollar ayrıca doğrulanmadı. 10.000 döngü tam gün tarayıcı testi değildir. Süreler sanal saatle ölçüldü. İlk yüklemenin engellendiği ayrı ağ gecikmesi testi yapılmadı.
+Başsız tarayıcılar ve sanal saat kullanıldı. Gerçek Safari, fiziksel tam ekran davranışı, gün boyu açık kalma, gerçek ses çıkışı, cihazın uyuması, işletim sisteminin kısayol çakışmaları, gerçek disk kotası dolması ve fiziksel hediye teslimi denenmedi. Yazma hatası testte taklit edildi. Kullanıcı profiline ve gerçek skorlara erişilmedi. Test profilleri geçiciydi.

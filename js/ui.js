@@ -1,3 +1,5 @@
+import {rules,campuses} from './config.js'
+export {campuses}
 const paths={
  play:'M6 4l13 8-13 8Z',
  cup:'M6 4h12v5a6 6 0 0 1-12 0zM6 6H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v5m-5 1h10',
@@ -10,7 +12,7 @@ const paths={
 }
 export const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`
 export const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-export const campuses=['Göztepe','Recep Tayyip Erdoğan Külliyesi']
+
 export const modal=globalThis.document?.querySelector('dialog')
 export function popup(html){
  modal.innerHTML='<button class="close" aria-label="Kapat" data-do="close">×</button>'+html
@@ -19,13 +21,18 @@ export function popup(html){
 export function screen(content,campus){
  document.querySelector('#root').innerHTML=`<header><img src="assets/brand/mayz.svg" alt="MAYZ"><small>Marmara Yapay Zeka Kulübü</small><span class="location"><i></i>${campuses[campus]}</span><button data-do="full" aria-label="Tam ekran">${icon('full')}</button></header><main>${content}</main>`
 }
-export function welcome(top,campus){
+export function welcome(top,data,armed){
+ const {campus,events,free}=data
+ const event=events[campus]
+ const state=event.final?'Kesinleşti':event.open?'Açık':'Kapalı'
  screen(`<section class="hero"><article><label>MAYZ REALITY CHECK</label>
- <h1>AI mı,<br><em>Gerçek mi?</em></h1><p>Gözlerine ne kadar güveniyorsun?</p>
- <div class="facts">${icon('layers')}5 soru · ${icon('time')}60 saniye · ${icon('bolt')}500 puan</div>
- <button class="primary start" data-do="start">Yarışmayı Başlat ${icon('arrow')}</button>
+ <h1>AI mı,<br><em>Gerçek mi?</em></h1><p>Sanattan bilime, gerçek ile yapay zekâyı ayırt edebilir misin?</p>
+ <div class="facts">${icon('layers')}${rules.count} soru · ${icon('time')}${rules.seconds} saniye · ${icon('bolt')}${rules.max} puan</div>
+ <div class="modes"><button class="${armed?'primary':''}" data-do="prize" ${armed?'':'disabled'}>${icon('cup')} Ödüllü Yarışma</button>
+ <button class="${armed?'':'primary'}" data-do="start" ${free?'':'disabled'}>Serbest Oyna ${icon('arrow')}</button></div>
+ <small class="status">${armed?'Ödüllü oyun hazır · Tek katılım':'Ödüllü yarışma · '+state+' · Ödül için yalnız ilk oyun geçerli. Görevliye başvur.'}</small>
  <div class="links"><button data-do="board">${icon('cup')}Liderlik Tablosu</button><button data-do="help">${icon('help')}Nasıl Oynanır?</button></div></article>
  <aside aria-hidden="true"><div class="orbit"></div><div class="portrait"></div><b>A</b><b>B</b></aside></section>
- <section class="leaders card"><strong>${icon('cup')} İlk üç</strong>${top||'<small>Henüz skor yok. İlk sırayı sen al!</small>'}</section>
+ <section class="leaders card"><strong>${icon('cup')} Ödüllü · İlk üç</strong>${top||'<small>Henüz skor yok. İlk sırayı sen al!</small>'}</section>
  <footer>Öğren · Paylaş · Üret <span>Zekâyı birlikte büyüt.</span></footer>`,campus)
 }

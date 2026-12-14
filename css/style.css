@@ -125,3 +125,56 @@ main{animation:enter .3s ease-out}
  dialog{padding:2.6em 1em}.thumb{max-width:28vh}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Stand competition */
+button:disabled{cursor:default;opacity:.62;transform:none}
+.choice:disabled{opacity:1}
+.hero article{width:min(45vw,78vh)}
+.hero p{font-size:min(1.6vw,2.9vh);max-width:26em}
+.hero .facts{margin:2vh 0}
+.modes,.headline,.identity{display:flex;gap:1em;align-items:center;justify-content:center}
+.modes button{flex:1;padding:.9em .4em;font-size:1.06em}
+.modes button:first-child:enabled{background:var(--gold);color:var(--bg)}
+.status{display:block;margin-top:.9em;font-size:.87em}
+.links{max-width:28em}
+.trial header:after{content:"DENEME";color:var(--gold);font-weight:bold}
+.choice img,.thumb{object-fit:contain;background:#061020}
+.pair:has(.right) .choice{height:52vh;width:min(41vw,74vh)}
+.lesson{position:relative;display:grid;grid-template-columns:1fr 2.2fr auto;gap:1em;align-items:center;background:var(--card);border:1px solid var(--line);padding:1.5vh 1.4vw;border-radius:1em;overflow:hidden;min-height:14vh}
+.lesson section{text-align:left;line-height:1.35}
+.lesson strong{color:var(--text);display:block;margin:.3em auto}
+#notice.lesson b{font-size:2.8vh}
+.countdown{position:absolute;bottom:0;height:4px;width:100%;background:var(--blue);transform-origin:left;animation:drain linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
+.headline{gap:2.3vw;margin-top:1vh}
+.headline .score{font-size:11vh}
+.result{padding-top:3vh}
+.result p{font-size:.94em}
+.identity{margin:1vh auto;overflow-wrap:anywhere}
+.identity strong{font-size:1.55em;color:var(--blue);letter-spacing:.05em}
+.gift{color:var(--green);font-weight:700;padding:1.2vh;border-radius:.7em;background:#54d7a017}
+.competition .row,.competition p,.competition .metrics{margin:1.4vh auto}
+.competition small{max-width:65em;display:block;margin:auto}
+.competition .score small{display:inline}
+.board h2 em{font-size:.48em;letter-spacing:0;margin-left:.6em}
+.board .row{gap:.6em}
+dialog:has(.review){width:min(94vw,142vh);font-size:2.25vh}
+.review .thumb{height:42vh;width:min(40vw,62vh)}
+.review strong{justify-content:center}
+.review small{display:block;font-size:.85em}
+.review h3{font-size:3vh}
+dialog:has(.panel){width:min(94vw,1120px);padding:1.2em 2.5em}
+.panel{font-size:min(1.3vw,19px)}
+.panel .row{flex-wrap:wrap}
+.panel label{font-size:.95em;letter-spacing:0}
+.panel input[type=number]{display:block;max-width:8em}
+.panel button{padding:.65em 1em}
+.panel td{padding:.65em .3em}
+.panel tbody tr:hover{background:#80cdff0c}
+.panel h3{color:var(--blue)}
+@media(max-width:850px){
+ .hero article{width:100%}.hero p,.panel{font-size:15px}
+ .lesson{display:flex;flex-wrap:wrap;font-size:14px}
+ .headline{flex-direction:column}.review .thumb{width:34vw;height:24vh}
+ .review,.review small{font-size:14px}
+}

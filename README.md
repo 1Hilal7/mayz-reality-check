@@ -1,33 +1,61 @@
-# MAYZ Reality Check — AI mı, Gerçek mi?
+# MAYZ Reality Check v1.1.0 — Stand Competition Edition
 
-Marmara Yapay Zeka Kulübü · Zekâyı birlikte büyüt.
+**AI mı, Gerçek mi?** · Marmara Yapay Zeka Kulübü · Öğren · Paylaş · Üret
 
-## Stantta çalıştırma
+## Başlatma
 
-ZIP’i çıkarın. Python 3 kurulu bilgisayarda index.html dosyasının bulunduğu klasörde terminal açın.
+ZIP’i çıkarın. Python 3 kurulu bilgisayarda index.html dosyasının bulunduğu klasörde çalıştırın.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-[http://localhost:8000](http://localhost:8000) adresini açın. Terminal gün boyu açık kalsın. İnternet gerekmez. Dosyayı çift tıklamak ES modüllerini engelleyebilir. Sunucuyu kapatmak için Ctrl+C kullanın.
+[http://localhost:8000](http://localhost:8000) adresini açın. Terminal açık kalmalıdır. ES modülleri için HTTP gerekir. İnternet bağlantısı, API anahtarı veya kurulum paketi gerekmez. Sunucuyu Ctrl+C ile durdurun. Tam ekran için sağ üstteki düğmeyi kullanın. Desteklenen tarayıcılarda ekranın açık kalması istenir.
 
-1. Normal tarayıcı profilinde tek sekme açın. Ctrl+Shift+M veya macOS’ta Command+Shift+M ile görevli panelini açın. Tarayıcı kısayolu yakalarsa diğer birleşimi deneyin. Panel yarışma sırasında kapalıdır. Kısayol güvenlik veya kimlik doğrulama sağlamaz.
-2. 15 Aralık 2026 için Göztepe, 16 Aralık için Recep Tayyip Erdoğan Külliyesi seçin. Varsayılan Göztepe’dir. Seçim ve ses ayarı saklanır. Panelde ayar değişikliği bekleyen sonuç ekranını kapatır.
-3. Sağ üstte tam ekranı açın. Esc ile çıkın. Wake Lock desteklenirse ekranın açık kalması istenir. Etkinlik öncesi uyku ayarını kontrol edin.
-4. Enter ile başlayın. A sol, B sağ görseli seçer. Tıklamak da mümkündür. 60 saniye yalnızca yanıt sırasında işler. Doğru cevap 100 puan getirir. Açıklama 2,5 saniye sürer. Süre biterse kalan sorular boş sayılır.
-5. Takma ad isteğe bağlıdır. Kişisel bilgi girmeyin. Boş alanla kaydedilen skor Anonim görünür. Kaydetmeden de inceleme yapılabilir. Yeni Yarışmacı ana ekranı temizler. Sıralamada puan, kısa süre ve erken bitiş önceliklidir.
+[Stant görevlisi kılavuzu](STAND_GUIDE.md) · [Kaynaklar ve lisanslar](SOURCES.md) · [Test kapsamı](TEST_REPORT.md)
 
-## Veri yönetimi
+## Oyun
 
-Aynı cihaz, tarayıcı profili, adres ve port kullanıldığında skorlar localStorage içinde kalır. localhost ile 127.0.0.1 ayrı depolardır. Gizli mod, tarayıcı verisi temizliği veya profil değişimi kayba neden olabilir. Sekmeler arasında eşzamanlı yazma desteklenmez.
+7 soru, 90 saniye, doğru başına 100 puan. Yanlış ve boş cevaplar 0 puan. Süre her çift çözümlendikten sonra başlar ve sekiz saniyelik bilgi kartında durur. A soldaki, B sağdaki görseli seçer. Enter ile ana ekrandan oyun başlatılır veya bilgi kartı geçilir. Sonuçlarda her sorunun kaynakları incelenebilir. İşlenmiş teleskop görüntüleri gerçek gözlem verisidir. Sanat sorularında dijital röprodüksiyonlar kullanılır.
 
-Her vardiya sonunda JSON yedekle ile tüm kayıtları indirin. JSON yükle şema denetiminden ve onaydan sonra mevcut verilerin üzerine yazar. Skor CSV yalnızca kaydedilmiş skorlar içindir. Yedekleri paylaşmayın. İstatistikler kaydedilmeyen oyunları da kapsar. Başarı hesabına boşlar dahildir. Sayılar benzersiz kişi sayısı değildir. Temizleme işlemleri ayrı ayrı onaylanır.
+| Seçim grubu | Kolay | Orta | Zor | Tur başına |
+|---|---:|---:|---:|---:|
+| Sanat | 3 | 4 | 3 | 2 |
+| Tarih | 1 | 2 | 2 | 1 |
+| Bilim ve teknoloji | 3 | 4 | 2 | 1 |
+| Doğa, hayvan, portre | 0 | 3 | 4 | 2 |
+| Diğer | 4 | 8 | 7 | 1 |
+| **Toplam** | **11** | **21** | **18** | **7** |
 
-## Soru ekleme
+Her turda 2 kolay, 3 orta ve 2 zor soru seçilir. Zorluklar editoryal değerlendirmedir. Seçim algoritması rastgele sıraladığı kategori ve zorluk gruplarında geri izleme ile kotaları birlikte sağlar. Uygun dağılım yoksa yarışma başlamaz. Soru sırası karıştırılır. AI görselinin tarafı her soru için bağımsız seçilir. Tüm geçerli kombinasyonların eşit olasılıkta olduğu varsayılmaz.
 
-assets/images içine aynı boyutta kare N r.webp ve N a.webp dosyalarını boşluksuz koyun (örn. 21r.webp fotoğraf, 21a.webp AI). js/questions.js dizisine benzersiz pozitif id, name, category, level (1 kolay, 2 orta, 3 zor), author ve url ekleyin. SOURCES.md içinde lisans ve üretim kaydını belgeleyin. Eski yedekler için mevcut kimlikleri koruyun. Zorluklar editoryal tahmindir. En az beş doğrulanmış çift gerekir.
+## Modlar ve ödüller
 
-## Geliştirme
+Ctrl+Shift+M veya macOS’ta Command+Shift+M ile oyun dışında paneli açın. Bu kısayol kimlik doğrulaması veya güvenlik sağlamaz. Hesap yoktur. Aynı kişinin ödül için tekrar oynamamasını görevli kontrol eder. Tek kullanımlık izin bellektedir. Her yeni başlatma veya yenileme izni düşürür. Serbest oyun ödül sırasına girmez. Ödüllü oyunun skoru ve varsa rezervasyonu tek kayıtla saklanır. İsteğe bağlı takma ad aynı sonucu günceller.
 
-Node.js 22.12+ ile `node tests/game.mjs`. Tarayıcı testi için Chrome kurulu olmalı. Proje kökünde `npm install --prefix .work playwright` ve `PLAYWRIGHT_BROWSERS_PATH=$PWD/.work/browsers .work/node_modules/.bin/playwright install webkit` çalıştırın. Yerel sunucu açıkken `PLAYWRIGHT_BROWSERS_PATH=$PWD/.work/browsers node tests/browser.cjs` çalıştırın. Test geçici tarayıcı profili kullanır. Dağıtım için `python3 scripts/package.py`.
+Puan azalan, yanıt süresi ve tamamlanma zamanı artan sırada değerlendirilir. Göztepe (15 Aralık 2026) ile RTE Külliyesi (16 Aralık 2026) ayrı yönetilir. Anlık ödül varsayılan olarak kapalı, eşik 700, stok sıfırdır. Bir kampüste ayrılan her hediye kullanılabilir stoktan, teslim edilen her hediye fiziksel stoktan düşer. Gün sonu listesi varsayılan ilk 3 kişidir. Kesinleştirme sıralı kodları ve ödül sayısını kilitler. Daha sonra yalnız teslim durumları güncellenebilir.
+
+## Kayıt ve yedekleme
+
+**Tek cihaz, tek sekme, aynı normal tarayıcı profili, aynı adres ve port** kullanın. localhost ve 127.0.0.1 ayrı depolardır. Gizli pencere, profil değişimi veya depoyu temizlemek erişim kaybına neden olabilir. Ayrı stantlar arasında senkronizasyon yoktur. Güncel JSON yedeği olmadan tarayıcı verilerini silmeyin.
+
+- mayz.v1 salt okunur kalır. İlk açılışta eski kampüs, ses, skorlar ve istatistikler belleğe alınır. İlk başarılı değişiklikte mayz.v2 yazılır. 500 puanlık sonuçlar Geçmiş sürüm filtresindedir.
+- Şema 2, events içinde her kampüsün ayarlarını, kod sayacını, kesin sıralamasını ve teslimlerini saklar. scores yeni sonuçları, stats tüm tamamlanan oyunların anonim soru sonuçlarını içerir. Negatif soru kimliği yanlış veya boş anlamına gelir. legacy eski kayıtları saklar. Deneme alanı mayz.trial.v2 kullanır.
+- Veri bölümünden JSON yedeği indirin. Geri yükleme seçili alanın verilerini onayla değiştirir. Mevcut ödül kayıtlarıyla çakışan yedekler, teslimleri geri alan değişiklikler ve bozuk şemalar reddedilir. Yerel kod sayaçları geriye alınmaz. Mevcut eski kayıtlar korunur. Yeni bir bilgisayarda yalnız geri yüklenen en güncel yedekteki bilgi bilinebilir.
+- Skor CSV iki yeni modun kayıtlarını içerir. Ödüllü CSV ve Kazanan CSV aktif kampüs içindir, takma ad içermez. Anlık ödül ve şampiyonluk teslimleri ayrı sütunlardadır. CSV dosyası yedek değildir.
+- Skor temizliği serbest skorlarla sınırlıdır. İstatistik temizliği aktif sürümün analiz geçmişini sıfırlar. Ödül defteri korunur. Eşzamanlı kullanım desteklenmez. Depolama hatasında kayıt uyarısı ve sonuçta yeniden deneme seçeneği vardır.
+
+## Bakım ve paketleme
+
+Kurallar js/config.js, seçim ve sayaç js/game.js, ödül işlemleri js/prizes.js, veri denetimleri js/storage.js içindedir. Yeni soru için js/questions.js dizisine benzersiz pozitif id ile name, category, level, author, url, detail, fact ve license ekleyin. Seçim grubunu kontrol edin. Örneğin 51r.webp doğrulanmış görsel, 51a.webp AI eşidir. İkisini aynı piksel ölçüsünde assets/images içine koyun. Sanat eserini kırpmayın. Kaynak ve üretim bilgisini SOURCES.md içinde belgeleyin. Eski kimlikleri değiştirmeyin. Havuz ve kural değişikliklerinde test beklentilerini ve veri uyumluluğunu gözden geçirin.
+
+Geliştirme deposunda Node.js 22.12+ ile `node tests/game.mjs` çalıştırın. Tarayıcı testleri için Chrome kurulu olmalıdır. Playwright araçlarını yalnızca geliştirme sırasında kurun.
+
+```sh
+npm install --prefix .work playwright
+PLAYWRIGHT_BROWSERS_PATH=$PWD/.work/browsers .work/node_modules/.bin/playwright install webkit
+PLAYWRIGHT_BROWSERS_PATH=$PWD/.work/browsers node tests/browser.cjs
+python3 scripts/package.py
+```
+
+Tarayıcı testi yerel sunucuyu ve yeni profilleri kullanır. Dağıtım paketi dist/MAYZ-Reality-Check-v1.1.0.zip konumuna oluşturulur.
