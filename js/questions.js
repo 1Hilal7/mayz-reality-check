@@ -1,0 +1,22 @@
+export const questions = [
+  {"id":1,"name":"Bilgisayar","category":"Teknoloji","level":1,"author":"Alejandro Escamilla","url":"https://unsplash.com/photos/yC-Yzbqy7PY"},
+  {"id":2,"name":"Göl","category":"Doğa","level":3,"author":"Paul Jarvis","url":"https://unsplash.com/photos/6J--NXulQCs"},
+  {"id":3,"name":"Yavru","category":"Hayvanlar","level":2,"author":"André Spieker","url":"https://unsplash.com/photos/8wTPqxlnKM4"},
+  {"id":4,"name":"Aslan","category":"Hayvanlar","level":3,"author":"Samuel Scrimshaw","url":"https://unsplash.com/photos/sseiVD2XsOk"},
+  {"id":5,"name":"Çilek","category":"Yemek","level":2,"author":"veeterzy","url":"https://unsplash.com/photos/OJJIaFZOeX4"},
+  {"id":6,"name":"Cephe","category":"Şehir ve mimari","level":1,"author":"Julien Moreau","url":"https://unsplash.com/photos/688Fna1pwOQ"},
+  {"id":7,"name":"Garaj","category":"Şehir ve mimari","level":1,"author":"Dietmar Becker","url":"https://unsplash.com/photos/8Zt0xOOK4nI"},
+  {"id":8,"name":"Yürüyüş","category":"Günlük yaşam","level":2,"author":"Danka & Peter","url":"https://unsplash.com/photos/tvicgTdh7Fg"},
+  {"id":9,"name":"Kitap","category":"Nesneler","level":3,"author":"Alejandro Escamilla","url":"https://unsplash.com/photos/cZhUxIQjILg"},
+  {"id":10,"name":"Kamera","category":"Teknoloji","level":2,"author":"Nicola Perantoni","url":"https://unsplash.com/photos/irUQaBK3ydI"},
+  {"id":11,"name":"Kahve","category":"Nesneler","level":1,"author":"Justin Leibow","url":"https://unsplash.com/photos/ZJsseAxEcqM"},
+  {"id":12,"name":"Portre","category":"İnsan portresi","level":3,"author":"Alexander Shustov","url":"https://unsplash.com/photos/AHBiSKaENwc"},
+  {"id":13,"name":"Kedi","category":"Hayvanlar","level":3,"author":"Ryan Mcguire","url":"https://unsplash.com/photos/N-1XGL54pQg"},
+  {"id":14,"name":"Salata","category":"Yemek","level":2,"author":"Monstruo Estudio","url":"https://unsplash.com/photos/lQy6mHZ7fYk"},
+  {"id":15,"name":"Üzüm","category":"Yemek","level":3,"author":"Jassy Onyae","url":"https://unsplash.com/photos/1gBUXhf0PtA"},
+  {"id":16,"name":"Kumanda","category":"Teknoloji","level":1,"author":"Pawel Kadysz","url":"https://unsplash.com/photos/CuFYW1c97w8"},
+  {"id":17,"name":"Battaniye","category":"Hayvanlar","level":2,"author":"Matthew Wiebe","url":"https://unsplash.com/photos/U5rMrSI7Pn4"},
+  {"id":18,"name":"Çiçek","category":"Doğa","level":2,"author":"Rula Sibai","url":"https://unsplash.com/photos/-vq7mi4oF0s"},
+  {"id":19,"name":"Cadde","category":"Günlük yaşam","level":3,"author":"Steven Lewis","url":"https://unsplash.com/photos/r4He4Btlsro"},
+  {"id":20,"name":"Pikap","category":"Teknoloji","level":2,"author":"Luke Chesser","url":"https://unsplash.com/photos/pFqrYbhIAXs"}
+]
