@@ -11,7 +11,7 @@ const paths={
 export const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`
 export const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 export const campuses=['Göztepe','Recep Tayyip Erdoğan Külliyesi']
-export const modal=document.querySelector('dialog')
+export const modal=globalThis.document?.querySelector('dialog')
 export function popup(html){
  modal.innerHTML='<button class="close" aria-label="Kapat" data-do="close">×</button>'+html
  modal.showModal()
