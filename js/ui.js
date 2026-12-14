@@ -1,3 +1,4 @@
+import {eligible} from './prizes.js'
 import {rules,campuses} from './config.js'
 export {campuses}
 const paths={
@@ -21,16 +22,17 @@ export function popup(html){
 export function screen(content,campus){
  document.querySelector('#root').innerHTML=`<header><img src="assets/brand/mayz.svg" alt="MAYZ"><small>Marmara Yapay Zeka Kulübü</small><span class="location"><i></i>${campuses[campus]}</span><button data-do="full" aria-label="Tam ekran">${icon('full')}</button></header><main>${content}</main>`
 }
-export function welcome(top,data,armed){
+export function welcome(top,data){
+ const open=eligible(data)
  const {campus,events,free}=data
  const event=events[campus]
  const state=event.final?'Kesinleşti':event.open?'Açık':'Kapalı'
  screen(`<section class="hero"><article><label>MAYZ REALITY CHECK</label>
  <h1>AI mı,<br><em>Gerçek mi?</em></h1><p>Sanattan bilime, gerçek ile yapay zekâyı ayırt edebilir misin?</p>
  <div class="facts">${icon('layers')}${rules.count} soru · ${icon('time')}${rules.seconds} saniye · ${icon('bolt')}${rules.max} puan</div>
- <div class="modes"><button class="${armed?'primary':''}" data-do="prize" ${armed?'':'disabled'}>${icon('cup')} Ödüllü Yarışma</button>
- <button class="${armed?'':'primary'}" data-do="start" ${free?'':'disabled'}>Serbest Oyna ${icon('arrow')}</button></div>
- <small class="status">${armed?'Ödüllü oyun hazır · Tek katılım':'Ödüllü yarışma · '+state+' · Ödül için yalnız ilk oyun geçerli. Görevliye başvur.'}</small>
+ <div class="modes"><button class="${open?'primary':''}" data-do="prize" ${open?'':'disabled'}>${icon('cup')} Ödüllü Yarışma</button>
+ <button class="${open?'':'primary'}" data-do="start" ${free?'':'disabled'}>Serbest Oyna ${icon('arrow')}</button></div>
+ <small class="status">Ödüllü yarışma · ${state} · Yalnız ilk katılım geçerli. Tekrar için Serbest Oyna.</small>
  <div class="links"><button data-do="board">${icon('cup')}Liderlik Tablosu</button><button data-do="help">${icon('help')}Nasıl Oynanır?</button></div></article>
  <aside aria-hidden="true"><div class="orbit"></div><div class="portrait"></div><b>A</b><b>B</b></aside></section>
  <section class="leaders card"><strong>${icon('cup')} Ödüllü · İlk üç</strong>${top||'<small>Henüz skor yok. İlk sırayı sen al!</small>'}</section>

@@ -17,12 +17,12 @@
 
 - Etkinlik bölümünde 15 Aralık 2026 için **Göztepe**, 16 Aralık 2026 için **Recep Tayyip Erdoğan Külliyesi** seçin. İki kampüsün yarışması, kazanan sayısı, kodları ve hediyeleri ayrıdır.
 - **Ödüller** bölümünde gün sonunda kaç kişiye ödül verileceğini yazın. Başlangıç değeri 3’tür. **Anlık ödül** başlangıçta kapalıdır. Açacaksanız eşiği (varsayılan 700) ve o kampüse ayrılan toplam hediye sayısını girin. **Uygula** düğmesine basın. Stok alanına kalan adedi yazmayın. Teslim edilenleri de içeren toplamı yazın.
-- **Etkinlik → Ödüllü yarışmayı aç** düğmesine basın. Bu işlem tek başına kimseye oyun hakkı vermez. Serbest oyun ve ses ayarlarını da burada değiştirebilirsiniz.
+- **Etkinlik → Ödüllü yarışmayı aç** düğmesine basın. Paneli kapatın. Ana ekrandaki altın düğme yarışmayı kapatana kadar etkin kalır. Sayfayı yenilemek bu ayarı değiştirmez. Serbest oyun ve ses ayarlarını da burada değiştirebilirsiniz.
 
 ## Her katılımcıda
 
 1. Bu kişinin daha önce ödüllü oynayıp oynamadığını görevli olarak kontrol edin. Uygulamada hesap veya kimlik kontrolü yoktur. Sadece ilk ödüllü oyun geçerlidir. Tekrar oynamak isteyenleri **Serbest Oyna** düğmesine yönlendirin.
-2. İlk katılımda **Etkinlik → Tek oyun hakkı ver** düğmesine basın. Ana ekranda altın **Ödüllü Yarışma** düğmesini seçin veya Enter’a basın. Hakkı açtıktan sonra yarışmacının yanında kalın. Herhangi bir oyun başlarsa veya sayfa yenilenirse izin sona erer.
+2. İlk katılımda ana ekrandan **Ödüllü Yarışma** düğmesini seçin veya Enter’a basın. Her yarışmacı için paneli açmanız gerekmez. Açık yarışmada Enter ödüllü oyunu başlatır. Tekrar oynayanlar için doğrudan **Serbest Oyna** düğmesini kullanın.
 3. Katılımcı AI görselini bulur. Soldaki için A, sağdaki için B veya doğrudan tıklama kullanılır. Yedi soruda toplam 90 saniye vardır. Her doğru 100 puandır. Bilgi kartında sayaç durur. Enter ilerletir. Kart sekiz saniye sonra kendiliğinden kapanır.
 4. Ödüllü sonuç otomatik kaydedilir. Katılımcıya **yarışmacı kodunu** not ettirin. Takma ad isteğe bağlıdır. Kod ve geçici sıra görünmüyorsa veya kayıt hatası varsa yeni oyuna geçmeyin. Uyarıyı kapatın, depolama iznini ve boş alanı kontrol edip **Tekrar dene** düğmesini kullanın. Başarısız kayıt için ödül vaat etmeyin. Tarayıcı verilerini silmeyin.
 5. Katılımcı isterse cevapları ve kaynakları inceleyebilir. Ardından **Yeni Yarışmacı** düğmesine basın. Serbest skor kaydı isteğe bağlıdır. Serbest oyunda ödül yoktur.
@@ -36,7 +36,7 @@
 ## Gün sonu
 
 1. **Veri → JSON yedekle** ile ilk yedeği alın. Bu işlemi vardiya değişimlerinde de tekrarlayın. İndirilen dosyaları güvenli bir konuma taşıyın.
-2. Kampüsü kontrol edin. **Etkinlik → Ödüllü yarışmayı kapat** ile kapatıp onaylayın. Kesinleştirmeden önce gerekirse tekrar açabilirsiniz.
+2. Kampüsü kontrol edin. **Etkinlik → Ödüllü yarışmayı kapat** ile kapatıp onaylayın. Ödüllü düğme pasifleşir. Serbest oyun açıksa kullanılabilir. Kesinleştirmeden önce gerekirse tekrar açabilirsiniz.
 3. **Ödüller** bölümünde sıralamayı ve ödül sayısını kontrol edin. Yüksek puan, kısa yanıt süresi ve erken bitiş sırasıyla önceliklidir. Gün içindeki sıra geçicidir.
 4. **Etkinlik → Kazananları kesinleştir** ile son kez onaylayın. Bu kampüs artık tekrar açılamaz. Diğer kampüs ve serbest oyun etkilenmez.
 5. **Veri → Kazanan CSV** ile kazananları çıkarın. **Ödüllü CSV** tüm kampüs sırasını verir. İkisi de yalnızca seçili kampüsü içerir ve takma ad içermez. Genel sıralamayı ödül dağıtımında kullanmayın.

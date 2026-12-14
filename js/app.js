@@ -8,7 +8,7 @@ import {board,top} from './leaderboard.js'
 import {read,write} from './storage.js'
 import {admin} from './admin.js'
 
-let armed=false,prize=false,data,game,run,page,audio,wake
+let prize=false,data,game,run,page,audio,wake
 async function keepAwake(){
  try{if(!document.hidden&&(!wake||wake.released))wake=await navigator.wakeLock?.request('screen')}catch{}
 }
@@ -18,7 +18,7 @@ function home(){
  game?.stop()
  game=run=null
  page='home'
- welcome(top(ranking(data,data.campus)),data,armed)
+ welcome(top(ranking(data,data.campus)),data)
 }
 function commit(next){
  try{write(next);data=next;return true}
@@ -77,8 +77,7 @@ function end({rounds,left}){
  record()
 }
 function start(paid=false){
- if(page==='play'||(paid?(!armed||!eligible(data)):!data.free))return
- armed=false
+ if(page==='play'||(paid?!eligible(data):!data.free))return
  prize=paid
  home()
  keepAwake()
@@ -129,7 +128,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key==='Enter'&&page==='play'&&game.phase==='feedback'){e.preventDefault();game.next();return}
- if(page==='home'&&e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();start(armed)}
+ if(page==='home'&&e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();start(eligible(data))}
  if(page==='play')game.answer(e.key.toUpperCase())
 })
 function openAdmin(tab=0){
@@ -137,22 +136,14 @@ function openAdmin(tab=0){
  admin(data,tab,{
    change(next,section){
      if(!commit(next))return
-     armed=false
      home()
      openAdmin(section)
    },
    switchMode(){
      try{data=read(!data.trial)}catch{popup('<p>Alan okunamadı.</p>');return}
      document.body.classList.toggle('trial',data.trial)
-     armed=false
      home()
      openAdmin()
-   },
-   arm(){
-     if(!eligible(data))return
-     armed=true
-     modal.close()
-     home()
    }
  })
 }

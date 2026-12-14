@@ -1,4 +1,4 @@
-# MAYZ Reality Check v1.1.0 · C10 test raporu
+# MAYZ Reality Check v1.1.1 · C11 test raporu
 
 ## PASS · Node.js
 
@@ -16,11 +16,11 @@
 | 1440×900 | PASS | PASS |
 | 1920×1080 | PASS | PASS |
 
-- İki motorda her boyutta tek kullanımlık izin, ödüllü tam puan, serbest yanlış yanıt ve süre aşımı, resim etiketleri, sekiz saniyelik otomatik ve Enter/düğme ile manuel geçiş, bilgi kartı süresinin düşülmemesi, son soru, yedi cevap incelemesi, kod, bekleyen hediye ve tek skor güncellemesi. Tekrarlı klavye ve ikinci tıklama denetlendi.
+- İki motorda her boyutta panelden açık yarışmaya doğrudan giriş, ödüllü tam puan, serbest yanlış yanıt ve süre aşımı, resim etiketleri, sekiz saniyelik otomatik ve Enter/düğme ile manuel geçiş, bilgi kartı süresinin düşülmemesi, son soru, yedi cevap incelemesi, kod, bekleyen hediye ve tek skor güncellemesi. Tekrarlı klavye ve ikinci tıklama denetlendi.
 - Her motorda 100 oyun görseli ve iki SVG çözüldü. Eşlerin boyutları karşılaştırıldı. Dış istekler engellendi ve dış istek sayısının sıfır olduğu doğrulandı. Sayfa taşması, inceleme iç taşması, uzun podyum isimleri ve oyun alanı ölçüleri assertion ile denetlendi. Tam ekran her motorun son boyutunda 1920×1080 ile doğrulandı.
 - Her motorda teslim, kapanış, kesinleştirme, sonuca kilit, üç CSV türü, JSON indirme ve geri yükleme, geçersiz yedek, geçmiş kayıtların korunması, deneme alanı temizliği, HTML enjeksiyonu, sayfa yenileme, depolama hatası uyarısı ve ödül mesajının bastırılması test edildi.
-- İlk eşzamanlı koşuda Chrome yeniden yükleme sırasında ERR_SOCKET_NOT_CONNECTED verdi. WebKit geçti. Motorlar sırayla çalıştırıldığında tam test iki motorda da geçti. Son koşuda başarısız assertion yok.
-- Ekran görüntüleri örneklenerek incelendi. Özellikle WebKit 1280×720 ve Chrome 1440×900 üzerinde ana ekran, iki mod, sanat, eğitim kartı, sonuç, yarışmacı kodu, hediye, inceleme, sıralama ve yönetim incelendi. Kesinleşmiş liste ve teslimler 1920×1080 görüntülerinde kontrol edildi. Yeni 30 çiftin küçük önizlemeleri karşılaştırıldı. Uzun yönetim tabloları iletişim kutusu içinde kayar.
+- 1280×720 boyutunda iki motorda paneli tekrar açmadan ikinci yarışmacı Enter ile başladı. GZ-0001 ve GZ-0002 kayıtları, yenileme sonrası açık durum ve kayıtların korunması doğrulandı. Kapanışta ödüllü düğme pasif, serbest oyun düğmesi etkin kaldı.
+- Chrome 1280×720 açık ve kapalı ana ekranları, WebKit 1280×720 görevli paneli ve 1440×900 açık ana ekranı görsel olarak incelendi. Son koşuda başarısız assertion yok.
 
 ## Fiziksel doğrulama kapsamı
 

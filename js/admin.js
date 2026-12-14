@@ -27,9 +27,8 @@ function eventView(d,c,e){
  return `<h3>${dates[c]} · ${e.final?'Kesinleşen Sonuçlar':state(e.open)}</h3>
  <select aria-label="Aktif kampüs">${campuses.map((name,i)=>`<option ${c===i?'selected':''}>${name}</option>`).join('')}</select>
  <div class="row">${button('toggle',e.open?'Ödüllü yarışmayı kapat':'Ödüllü yarışmayı aç',!!e.final)}
- ${button('arm','Tek oyun hakkı ver',!e.open)}
  ${button('final','Kazananları kesinleştir',e.open||!!e.final||!ranking(d,c).length)}</div>
- <p>İlk katılımı görevli kontrol eder. Kesinleştirme geri alınamaz.</p>
+ <p>Yarışma açıkken giriş doğrudan ana ekrandan yapılır. İlk katılımı görevli kontrol eder. Kesinleştirme geri alınamaz.</p>
  <div class="row">${button('free','Serbest oyun · '+state(d.free))}${button('sound','Ses · '+state(d.sound))}<button data-do="full">Tam ekran</button></div>
  ${campuses.map((name,i)=>`<p>${name} · ${ranking(d,i).length} ödüllü · ${d.stats.filter(s=>!s.prize&&s.campus===i).length} serbest</p>`).join('')}
  ${button('trial',d.trial?'Gerçek etkinliğe dön':'Deneme alanına geç')}
@@ -97,7 +96,6 @@ export function admin(d,tab,actions){
      if(e.open)confirm('Bu kampüsün ödüllü yarışması kapatılsın mı?',save)
      else save()
    })
-   on('arm',actions.arm)
    on('final',()=>confirm('İlk '+e.count+' kişi için sonuçlar kilitlenecek. Bu kampüs tekrar açılamaz. Onaylıyor musunuz?',()=>{finalize(next,c);save()}))
  }
  if(tab===1){

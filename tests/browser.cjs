@@ -51,7 +51,8 @@ async function test(engine){
  for(const [width,height] of dimensions){
    await p.setViewportSize({width,height})
    await snap('home')
-   assert(await p.locator('[data-do=prize]').isDisabled())
+   const entry=p.locator('[data-do=prize]')
+   assert.equal(await entry.isDisabled(),width===1280)
    await click('help');await snap('help');await close()
    await panel();await snap('admin')
    if(width===1280){
@@ -64,7 +65,9 @@ async function test(engine){
      f.elements.stock.value=10;f.elements.instant.checked=true;f.requestSubmit()
    })
    await snap('settings')
-   await tab(0);await push('#arm');await snap('armed')
+   await close()
+   assert(await entry.isEnabled())
+   await snap('open')
    await click('prize')
    let art=0
    for(let i=0;i<7;i++){
@@ -103,7 +106,16 @@ async function test(engine){
    assert.equal(await p.locator('.board img').count(),0)
    await snap('board');await click('f4');assert((await p.locator('.board').innerText()).includes('Eski'))
    await click('home')
-   assert(await p.locator('[data-do=prize]').isDisabled())
+   assert(await entry.isEnabled())
+   if(width===1280){
+     await enter();await ready();await p.clock.fastForward(91000)
+     const repeat=await state()
+     assert.deepEqual(repeat.scores.map(s=>s.code),['GZ-0001','GZ-0002'])
+     await click('home')
+     await p.reload({timeout:15000})
+     assert(await entry.isEnabled())
+     assert.deepEqual(await state(),repeat)
+   }
    await click('start');await ready();await snap('free')
    const wrong=await p.evaluate(()=>document.querySelector('.choice img').src.endsWith('a.webp')?'B':'A')
    await click(wrong);await snap('wrong');await click('next');await ready()
@@ -117,7 +129,10 @@ async function test(engine){
  }
  await panel();await tab(1);await push('#giftGZ-0001');await push('#yes')
  assert.equal((await state()).scores[0].gift,'given')
- await tab(0);await push('#toggle');await push('#yes');await push('#final');await push('#yes')
+ await tab(0);await push('#toggle');await push('#yes');await close()
+ assert(await p.locator('[data-do=prize]').isDisabled())
+ assert(await p.locator('[data-do=start]').isEnabled())
+ await panel();await push('#final');await push('#yes')
  assert(await p.locator('#toggle').isDisabled())
  await tab(1);await snap('winners');await push('#award'+(await state()).events[0].final[0]);await push('#yes')
  await tab(2);await snap('stats');await tab(3);await snap('files')

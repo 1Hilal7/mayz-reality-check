@@ -2,7 +2,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
-target = root / "dist/MAYZ-Reality-Check-v1.1.0.zip"
+target = root / "dist/MAYZ-Reality-Check-v1.1.1.zip"
 target.parent.mkdir(exist_ok=True)
 files = ["index.html", "README.md", "STAND_GUIDE.md", "SOURCES.md", "TEST_REPORT.md",
          "css/style.css", "assets/brand/mayz.svg", "assets/brand/iris.svg"]

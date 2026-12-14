@@ -1,4 +1,4 @@
-# MAYZ Reality Check v1.1.0 — Stand Competition Edition
+# MAYZ Reality Check v1.1.1 — Stand Competition Edition
 
 **AI mı, Gerçek mi?** · Marmara Yapay Zeka Kulübü · Öğren · Paylaş · Üret
 
@@ -31,7 +31,7 @@ Her turda 2 kolay, 3 orta ve 2 zor soru seçilir. Zorluklar editoryal değerlend
 
 ## Modlar ve ödüller
 
-Ctrl+Shift+M veya macOS’ta Command+Shift+M ile oyun dışında paneli açın. Bu kısayol kimlik doğrulaması veya güvenlik sağlamaz. Hesap yoktur. Aynı kişinin ödül için tekrar oynamamasını görevli kontrol eder. Tek kullanımlık izin bellektedir. Her yeni başlatma veya yenileme izni düşürür. Serbest oyun ödül sırasına girmez. Ödüllü oyunun skoru ve varsa rezervasyonu tek kayıtla saklanır. İsteğe bağlı takma ad aynı sonucu günceller.
+Ctrl+Shift+M veya macOS’ta Command+Shift+M ile oyun dışında paneli açın. Bu kısayol kimlik doğrulaması veya güvenlik sağlamaz. Hesap yoktur. Aynı kişinin ödül için tekrar oynamamasını görevli kontrol eder. Aktif kampüste yarışmayı bir kez açmak yeterlidir. Ödüllü Yarışma düğmesi kapanışa kadar etkin kalır. Ana ekranda Enter açıkken ödüllü oyunu, kapalıyken etkinse serbest oyunu başlatır. Serbest oyun ödül sırasına girmez. Ödüllü oyunun skoru ve varsa rezervasyonu tek kayıtla saklanır. İsteğe bağlı takma ad aynı sonucu günceller.
 
 Puan azalan, yanıt süresi ve tamamlanma zamanı artan sırada değerlendirilir. Göztepe (15 Aralık 2026) ile RTE Külliyesi (16 Aralık 2026) ayrı yönetilir. Anlık ödül varsayılan olarak kapalı, eşik 700, stok sıfırdır. Bir kampüste ayrılan her hediye kullanılabilir stoktan, teslim edilen her hediye fiziksel stoktan düşer. Gün sonu listesi varsayılan ilk 3 kişidir. Kesinleştirme sıralı kodları ve ödül sayısını kilitler. Daha sonra yalnız teslim durumları güncellenebilir.
 
@@ -58,4 +58,4 @@ PLAYWRIGHT_BROWSERS_PATH=$PWD/.work/browsers node tests/browser.cjs
 python3 scripts/package.py
 ```
 
-Tarayıcı testi yerel sunucuyu ve yeni profilleri kullanır. Dağıtım paketi dist/MAYZ-Reality-Check-v1.1.0.zip konumuna oluşturulur.
+Tarayıcı testi yerel sunucuyu ve yeni profilleri kullanır. Dağıtım paketi dist/MAYZ-Reality-Check-v1.1.1.zip konumuna oluşturulur.
