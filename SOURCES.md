@@ -28,3 +28,5 @@ Fotoğraf | Fotoğrafçı | Kayıt | AI | Konu
 18r.webp | [Rula Sibai](https://unsplash.com/photos/-vq7mi4oF0s) | [82](https://picsum.photos/id/82/info) | 18a.webp | Çiçek
 19r.webp | [Steven Lewis](https://unsplash.com/photos/r4He4Btlsro) | [342](https://picsum.photos/id/342/info) | 19a.webp | Cadde
 20r.webp | [Luke Chesser](https://unsplash.com/photos/pFqrYbhIAXs) | [39](https://picsum.photos/id/39/info) | 20a.webp | Pikap
+
+C09 açılış çizimi assets/brand/iris.svg proje için özgün SVG olarak hazırlandı. Soru görsellerini kullanmaz.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 -240 480 480">
+ <defs>
+  <radialGradient id="amber"><stop offset=".27" stop-color="#4a210c"/><stop offset=".45" stop-color="#ffa956"/><stop offset=".67" stop-color="#bb5726"/><stop offset=".9" stop-color="#442432"/><stop offset="1" stop-color="#131c31"/></radialGradient>
+  <radialGradient id="blue" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="240"><stop offset=".27" stop-color="#1d355f"/><stop offset=".43" stop-color="#29cfff"/><stop offset=".73" stop-color="#1454a6"/><stop offset="1" stop-color="#081528"/></radialGradient>
+  <linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".8" stop-color="#a2dfff" stop-opacity="0"/></linearGradient>
+  <g id="fiber" fill="none" stroke-linecap="round">
+   <path stroke="#ffde95" stroke-width="2" d="M-75 0 Q-110 5-144 0T-213 1M-119 8l-60 6-21 5M-80 9l25 -4"/>
+   <path stroke="#541b04" stroke-width="4" d="M-90 3q-50 0-96 7M-113 11l-93 12"/>
+   <path stroke="#fff2be" d="M-71 1l-116 6M-153 14l-64 11M-91 10l-56 3"/>
+  </g>
+  <g id="fan"><use href="#fiber"/><use href="#fiber" transform="rotate(7.5) scale(.92)"/><use href="#fiber" transform="rotate(15)"/><use href="#fiber" transform="rotate(22.5) scale(1.04)"/></g>
+  <g id="trace" fill="none" stroke="#94f2ff">
+   <path stroke-width="2" d="M84 0h60l14 8h42M112 16l32 4 15 15 52 9"/>
+   <path d="M88 5l46 6 36 16 49 7M128 28l20 6 12 12 36 10"/>
+   <circle cx="204" cy="8" r="4"/><circle cx="112" cy="16" r="3"/><circle cx="196" cy="56" r="3"/>
+  </g>
+  <g id="arc"><use href="#trace"/><use href="#trace" transform="rotate(18) scale(.9)"/></g>
+ </defs>
+ <circle r="240" fill="url(#amber)"/>
+ <g opacity=".73" transform="rotate(-83)">
+  <use href="#fan"/><use href="#fan" transform="rotate(30)"/><use href="#fan" transform="rotate(60)"/>
+  <use href="#fan" transform="rotate(90)"/><use href="#fan" transform="rotate(120)"/><use href="#fan" transform="rotate(150)"/>
+ </g>
+ <path d="M0-240A240 240 0 0 1 0 240Z" fill="url(#blue)"/>
+ <g transform="rotate(-89)" opacity=".85">
+  <use href="#arc"/><use href="#arc" transform="rotate(36)"/><use href="#arc" transform="rotate(72)"/><use href="#arc" transform="rotate(108)"/><use href="#arc" transform="rotate(144)"/>
+ </g>
+ <g fill="none" stroke="#e3fcff"><circle r="230" stroke-dasharray="1 7" stroke-width="7"/><circle r="98" stroke-width="9" stroke-dasharray="1 3"/><circle r="81" stroke-width="2"/></g>
+ <circle r="73" fill="#030c1c"/>
+ <ellipse rx="76" ry="47" cy="-26" fill="url(#glass)"/>
+ <ellipse cx="-45" cy="-46" rx="24" ry="13" transform="rotate(-20 -45 -46)" fill="white"/>
+ <circle cx="-12" cy="-44" r="6" fill="white"/>
+</svg>

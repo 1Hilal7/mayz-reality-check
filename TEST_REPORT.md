@@ -1,3 +1,13 @@
+# MAYZ Reality Check 1.0.1 · C09
+
+## PASS · Chrome ve WebKit
+
+Her iki motorda 1280×720, 1366×768, 1440×900 ve 1920×1080 çözünürlüklerinde dış ağ kapalıyken akış tekrarlandı. Sayfa taşması, inceleme penceresinin iç taşması, görsel boyutu ve kare oranı, 20 karakterli podyum adı ve tam ekran için test başarısızlık koşulları eklendi. Tam ekran her motorda 1920×1080 koşusunun sonunda doğrulandı. Uzun görevli paneli kendi içinde kayar.
+
+Boş tablo, 1–3 kişilik podyum, dolu ilk 10, süre aşımı, iki cevap durumu, sonuç ve inceleme dahil ekran görüntüleri örneklenerek incelendi. Chrome 1280×720 ve WebKit 1440×900 temel görsel kontrollerde kullanıldı. Test profilleri geçicidir. Mevcut kullanıcı kayıtları açılmadı. Node.js oyun motoru kontrolleri de geçti.
+
+Aşağıdaki bölüm önceki sürümün test geçmişidir. Safari uygulaması ve fiziksel stant testi bu sürümde de kapsam dışıdır.
+
 # MAYZ Reality Check 1.0.0 · 14 Aralık 2026
 
 ## PASS

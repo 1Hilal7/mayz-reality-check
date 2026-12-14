@@ -14,8 +14,8 @@ export function board(data,filter=2,returning=false){
  <div class="row">${[...campuses,'Genel sıralama'].map((c,i)=>`<button class="${filter===i?'primary':''}" data-do="f${i}">${c}</button>`).join('')}</div>
  ${list.length?`<div class="podium">${[1,0,2].map(i=>{
  const s=list[i]
- return s?`<div>${icon('cup')} ${i+1}. ${escapeText(s.nick)}<br><small>${s.points} P · ${seconds(s.ms)}</small></div>`:'<section></section>'
- }).join('')}</div><table><thead><tr><th>Sıralama</th><th>Takma ad</th><th>Puan</th><th>Süre</th></tr></thead><tbody>
- ${list.map((s,i)=>`<tr><td>${i+1}</td><td>${escapeText(s.nick)}</td><td>${s.points}</td><td>${seconds(s.ms)}</td></tr>`).join('')}</tbody></table>`:'<p>Henüz kayıtlı skor yok.</p>'}
+ return s?`<div class="place"><b>${icon('cup')} ${i+1}</b><span class="${s.nick.length>14?'long-name':''}">${escapeText(s.nick)}</span><strong>${s.points} P <small>${seconds(s.ms)}</small></strong></div>`:'<section></section>'
+ }).join('')}</div>${list.length>3?`<table><thead><tr><th>Sıralama</th><th>Takma ad</th><th>Puan</th><th>Süre</th></tr></thead><tbody>
+ ${list.slice(3).map((s,i)=>`<tr><td>${i+4}</td><td>${escapeText(s.nick)}</td><td>${s.points}</td><td>${seconds(s.ms)}</td></tr>`).join('')}</tbody></table>`:''}`:'<p>Henüz kayıtlı skor yok.</p>'}
  <div class="row">${returning?'<button data-do="back">Sonuca Dön</button>':''}<button data-do="home">Ana Ekran</button><button class="primary" data-do="start">Yeni Yarışma</button></div></section>`,data.campus)
 }
